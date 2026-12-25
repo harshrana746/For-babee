@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Comfort For You ♡</title>
+<style>
+  :root{--pink:#ff668b;--deep:#e83f70;--pale:#fff0f5;--ink:#4d2634}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);
+    background:repeating-linear-gradient(90deg,#fff7fa 0 18px,#ffeaf1 18px 36px);
+    display:flex;justify-content:center;align-items:center;padding:18px}
+  .app{width:min(100%,410px);min-height:690px;background:#fffafd;border:2px solid #ffc1d2;border-radius:26px;
+    box-shadow:0 14px 40px #d84c7522;padding:22px 18px;position:relative;overflow:hidden;text-align:center}
+  .top{font-size:12px;letter-spacing:2px;color:#d85a7e;font-weight:800}
+  .dots{color:#ff8eaa;letter-spacing:7px;margin:12px 0 24px}
+  h1{font-family:Georgia,serif;font-size:29px;line-height:1.15;margin:10px 0;color:#c93667}
+  p{line-height:1.55}
+  .sub{font-size:14px;color:#8d6372}
+  .envelope{margin:48px auto 22px;width:210px;height:145px;background:#ff668b;border-radius:12px;position:relative;
+    display:grid;place-items:center;box-shadow:0 8px 0 #e84c76;cursor:pointer;border:0}
+  .envelope:before{content:"";position:absolute;inset:0;background:#ff8eaa;clip-path:polygon(0 0,50% 57%,100% 0)}
+  .heart{z-index:1;background:#fff5f8;border:3px solid #f6b1c5;border-radius:50%;width:58px;height:58px;
+    display:grid;place-items:center;font-size:27px}
+  .hint{font-size:12px;color:#9a6b7b}
+  button{font:inherit;cursor:pointer}
+  .pill{border:1.5px solid #f3a5bc;background:#fff;color:#71364b;border-radius:999px;padding:11px 15px;margin:5px;
+    box-shadow:0 3px 0 #f8d2de;font-size:13px}
+  .pill:active,.main:active{transform:translateY(2px);box-shadow:none}
+  .main{background:var(--deep);color:white;border:0;border-radius:999px;padding:13px 22px;font-weight:700;
+    box-shadow:0 4px 0 #b92f59;margin-top:12px}
+  .panel{background:#fff0f5;border:1px dashed #f3a5bc;border-radius:18px;padding:17px;margin:20px 0}
+  .hidden{display:none}
+  .message{font-family:Georgia,serif;font-size:19px;line-height:1.5;color:#a52e59}
+  .tiny{font-size:12px;color:#a47a89}
+  .hug{font-size:65px;margin:12px}
+  .footer{position:absolute;bottom:13px;left:0;right:0;font-size:11px;color:#c17b91}
+  .coupon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed #efb2c4}
+  .coupon:last-child{border-bottom:0}
+  .coupon b{font-family:Georgia,serif;color:#a52e59;font-size:15px}
+  .redeem{white-space:nowrap;margin:0;padding:9px 13px}
+  .redeem:disabled{opacity:.65;cursor:default;background:#fff0f5}
+  .bottle-button{position:relative;display:block;width:190px;height:225px;margin:26px auto 14px;border:0;background:transparent;touch-action:none;cursor:pointer}
+  .bottle{position:absolute;left:17px;right:17px;bottom:4px;height:174px;border:5px solid #e85a83;border-radius:42% 42% 35% 35% / 24% 24% 20% 20%;background:#ffe1eb;overflow:hidden;box-shadow:inset 0 0 0 5px #fff7fa,0 8px 0 #f4c2d2}
+  .bottle-neck{position:absolute;top:3px;left:69px;width:52px;height:48px;border:5px solid #e85a83;border-radius:12px 12px 5px 5px;background:#ffc2d4;z-index:2}
+  .bottle-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ffb0c8,#f45d8a);transition:height 2.8s linear}
+  .bottle-heart{position:absolute;z-index:1;left:0;right:0;top:45%;transform:translateY(-50%);font-size:42px;color:#d83f70;text-shadow:0 2px #fff}
+  .warm-status{font-weight:700;color:#c93667;font-size:14px;min-height:22px}
+  .back{position:absolute;left:17px;top:17px;border:0;background:transparent;color:#c34b70;font-size:20px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">A LITTLE NOTE FOR MY FAVOURITE GIRL</div>
+  <div class="dots">♥ ♥ ♥ ♥ ♥</div>
+
+  <section id="home">
+    <h1>Hey, my love ♡</h1>
+    <p class="sub">I know today might be a little uncomfortable.<br>So I made you a tiny corner of comfort.</p>
+    <button class="envelope" onclick="openNote()" aria-label="Open your letter"><span class="heart">♥</span></button>
+    <div class="hint">tap the heart to open your little surprise</div>
+    <p class="tiny" style="margin-top:38px">A warm hug is travelling to you…<br>Distance can't stop that. ♡</p>
+  </section>
+
+  <section id="mood" class="hidden">
+    <button class="back" onclick="show('home')">‹</button>
+    <h1>How are you feeling?</h1>
+    <p class="sub">No need to pretend you're okay. Tell me honestly. ♡</p>
+    <div class="panel">
+      <button class="pill" onclick="choose('cramps')">A little crampy 🥺</button>
+      <button class="pill" onclick="choose('tired')">Tired & sleepy 😴</button>
+      <button class="pill" onclick="choose('emotional')">Feeling emotional 🥹</button>
+      <button class="pill" onclick="choose('okay')">I'm doing okay 🌷</button>
+      <button class="pill" onclick="choose('all')">A bit of everything 🫠</button>
+    </div>
+    <p class="tiny">Whatever you're feeling is valid. I'm right here.</p>
+  </section>
+
+  <section id="comfort" class="hidden">
+    <button class="back" onclick="show('mood')">‹</button>
+    <h1>Come here, sweetheart ♡</h1>
+    <div class="hug">🫂</div>
+    <div class="panel"><div class="message" id="comfortText"></div></div>
+    <p class="sub">I wish I could be beside you right now, hold you close and make this day a little easier.</p>
+    <button class="main" onclick="show('littleThings')">A little more comfort</button>
+  </section>
+
+  <section id="littleThings" class="hidden">
+    <button class="back" onclick="show('comfort')">‹</button>
+    <h1>Just for you ♡</h1>
+    <p class="sub">Choose whatever feels nice. No pressure, okay?</p>
+    <div class="panel">
+      <button class="pill" onclick="reveal('Sending you the longest, gentlest virtual hug. Hold it for as long as you need. 🫂')">Send me a hug</button>
+      <button class="pill" onclick="reveal('You don’t have to do anything right now. Get comfy, rest a little, and be gentle with yourself. 🌷')">Remind me to rest</button>
+      <button class="pill" onclick="reveal('You are loved on your happy days, your low days, and every ordinary day in between. Always. ❤️')">Say something sweet</button>
+      <button class="pill" onclick="reveal('Want company? I can stay here and text with you. Want quiet? I’ll give you space and still be right here. 💗')">Stay with me</button>
+    </div>
+    <div class="panel hidden" id="revealBox"><div class="message" id="revealText"></div></div>
+    <button class="main" onclick="show('hotWaterGate')">Open your love coupons 🎟️</button>
+    <p class="tiny">A few little things you can redeem whenever you want. ♡</p>
+  </section>
+
+  <section id="hotWaterGate" class="hidden">
+    <button class="back" onclick="show('littleThings')">‹</button>
+    <h1>First, a little warmth ♡</h1>
+    <p class="sub">Press and hold the hot water bag to fill it with warmth…</p>
+    <button class="bottle-button" id="warmButton" aria-label="Press and hold to fill the hot water bag">
+      <span class="bottle-neck"></span>
+      <span class="bottle">
+        <span class="bottle-fill" id="bottleFill"></span>
+        <span class="bottle-heart">♥</span>
+      </span>
+    </button>
+    <p class="warm-status" id="warmStatus">Press and hold for a few seconds 🩷</p>
+    <p class="tiny">Imagine this is a warm hot water bag, sent with a big hug from me.</p>
+  </section>
+
+  <section id="coupons" class="hidden">
+    <button class="back" onclick="show('littleThings')">‹</button>
+    <h1>Your love coupons 🎟️</h1>
+    <p class="sub">No expiry date. Redeem any one whenever you like. ♡</p>
+    <div class="panel" style="text-align:left">
+      <div class="coupon">
+        <div><b>🫂 Unlimited Virtual Hugs</b><div class="tiny">Redeem whenever you need a warm hug.</div></div>
+        <button class="pill redeem" onclick="redeem(this,'Coupon redeemed! Sending you unlimited hugs, for as long as you need them. No limits, no expiry. 🫂❤️')">Redeem</button>
+      </div>
+      <div class="coupon">
+        <div><b>💗 Let It All Out</b><div class="tiny">You can vent, rant, be grumpy — I’ll listen.</div></div>
+        <button class="pill redeem" onclick="redeem(this,'Coupon redeemed! You can take everything out on me whenever you need to — all your anger, frustration, emotions, complaints, grumpy moods, and mood swings. Hehehe, wese bhi aap toh meri malkin aur devi ho ✨😽 It would make me happy to help you feel a little lighter. ❤️❤️')">Redeem</button>
+      </div>
+      <div class="coupon">
+        <div><b>🎧 A Spotify Playlist For You</b><div class="tiny">A playlist made with you in mind.</div></div>
+        <button class="pill redeem" onclick="redeemSpotify(this)">Redeem</button>
+      </div>
+    </div>
+    <div class="panel hidden" id="couponMessage"><div class="message" id="couponText"></div></div>
+    <button class="main" onclick="show('final')">One last thing…</button>
+  </section>
+
+  <section id="final" class="hidden">
+    <h1>One more thing, my girl ♡</h1>
+    <div class="panel">
+      <div class="message">Another month, another reminder that you're so strong. But you don't have to be strong every second.</div>
+      <p>I may be miles away, but you're never alone in this. Take your time, rest as much as you need, and remember that I'm just one message away.</p>
+      <div style="font-family:Georgia,serif;color:#c93667;font-size:21px">I love you. Always. ♥</div>
+    </div>
+    <div style="font-size:26px">♡ 🫂 ♡</div>
+    <button class="main" onclick="show('home')">Read it again</button>
+    <p class="tiny">Made with all my love, just for you.</p>
+  </section>
+  <div class="footer">made with love • from your favourite person ♡</div>
+</main>
+<script>
+function show(id){
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function openNote(){show('mood')}
+function choose(mood){
+ const messages={
+  cramps:"I wish I could make those cramps disappear. Please take it easy, get comfy, and don't push yourself. I’m sending you the softest hug. 🩷",
+  tired:"Then today, my love, you have permission to do absolutely less. Rest, get cosy, and let the world wait a little. 😴",
+  emotional:"It's okay to feel everything. You don't need to explain it or hide it from me. I'll listen, even if all you want to do is be quiet. 🥹",
+  okay:"I'm glad you're feeling okay, baby. Still, be gentle with yourself today. You deserve extra care, even on the okay days. 🌷",
+  all:"Oh, sweetheart. One thing at a time, okay? Breathe, get comfortable, and remember you don't have to handle everything at once. 🫂"
+ };
+ document.getElementById('comfortText').textContent=messages[mood];
+ show('comfort');
+}
+function reveal(text){
+ document.getElementById('revealText').textContent=text;
+ document.getElementById('revealBox').classList.remove('hidden');
+}
+function redeem(button,text){
+ button.textContent='Redeemed ✓';
+ button.disabled=true;
+ document.getElementById('couponText').textContent=text;
+ document.getElementById('couponMessage').classList.remove('hidden');
+}
+let warmTimer = null;
+let warmComplete = false;
+const warmButton = document.getElementById('warmButton');
+const bottleFill = document.getElementById('bottleFill');
+const warmStatus = document.getElementById('warmStatus');
+function startWarm(){
+ if(warmComplete || warmTimer) return;
+ bottleFill.style.transition='height 2.8s linear';
+ bottleFill.style.height='100%';
+ warmStatus.textContent='Filling up with warmth… hold on 🩷';
+ warmTimer=setTimeout(()=>{
+   warmTimer=null;
+   warmComplete=true;
+   warmStatus.textContent='All warm, just for you! ♡';
+   setTimeout(()=>show('coupons'),450);
+ },2800);
+}
+function stopWarm(){
+ if(warmComplete || !warmTimer) return;
+ clearTimeout(warmTimer);
+ warmTimer=null;
+ const currentHeight=bottleFill.getBoundingClientRect().height;
+ bottleFill.style.transition='none';
+ bottleFill.style.height='0';
+ warmStatus.textContent='Keep holding to fill it completely ♡';
+}
+warmButton.addEventListener('pointerdown',e=>{e.preventDefault();startWarm();});
+warmButton.addEventListener('pointerup',stopWarm);
+warmButton.addEventListener('pointerleave',stopWarm);
+warmButton.addEventListener('pointercancel',stopWarm);
+
+function redeemSpotify(button){
+ button.textContent='Redeemed ✓';
+ button.disabled=true;
+ document.getElementById('couponText').innerHTML =
+   'Coupon redeemed! Here’s a Spotify playlist filled with songs that remind me of you and make you smile. 🎶💞<br><br><a href="https://open.spotify.com/playlist/0nXniAI28Q0Vp394ugWLBc?si=SM6Y-SE4Qg2R6jBhLQIiuQ&utm_source=copy-link&pi=aVfcIp9FQJC0T&sci=spotify%3Acard-config%3A1RvOgyq2yI07KzhYt1tnFI" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#e83f70;color:white;text-decoration:none;padding:11px 18px;border-radius:999px;font-family:system-ui,sans-serif;font-size:14px">Open your Spotify playlist ♡</a>';
+ document.getElementById('couponMessage').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
